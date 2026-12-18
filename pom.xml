@@ -20,6 +20,40 @@
 		<revision>2.8.0-SNAPSHOT</revision>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
+	<dependencyManagement>
+		<dependencies>
+			<!-- SCA Fix SCA-4128-2110: pin transitive org.apache.logging.log4j:log4j-core 2.11.0 -> 2.25.4 (CVE-2020-9488, CVE-2021-44228, CVE-2021-45046 (+4)) -->
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-core</artifactId>
+				<version>2.25.4</version>
+			</dependency>
+			<!-- SCA Fix SCA-181-340: pin transitive com.google.protobuf:protobuf-java 3.4.0 -> 3.25.5 (CVE-2021-22569, CVE-2022-3171, CVE-2022-3509 (+2)) -->
+			<dependency>
+				<groupId>com.google.protobuf</groupId>
+				<artifactId>protobuf-java</artifactId>
+				<version>3.25.5</version>
+			</dependency>
+			<!-- SCA Fix SCA-300-2112: pin transitive com.fasterxml.jackson.core:jackson-core 2.11.2 -> 2.18.11 (CVE-2025-49128, CVE-2025-52999, CVE-2026-68494 (+1)) -->
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-core</artifactId>
+				<version>2.18.11</version>
+			</dependency>
+			<!-- SCA Fix SCA-1657476-4835: pin transitive io.github.classgraph:classgraph 4.8.35 -> 4.8.112 (CVE-2021-47621) -->
+			<dependency>
+				<groupId>io.github.classgraph</groupId>
+				<artifactId>classgraph</artifactId>
+				<version>4.8.112</version>
+			</dependency>
+			<!-- SCA Fix SCA-104-311: pin transitive org.apache.commons:commons-lang3 3.11 -> 3.18.0 (CVE-2025-48924) -->
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>3.18.0</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<build>
 		<plugins>
 			<plugin>
